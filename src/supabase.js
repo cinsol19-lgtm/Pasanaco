@@ -1,10 +1,10 @@
 import { createClient } from '@supabase/supabase-js'
 
-const url = import.meta.env.VITE_SUPABASE_URL
-const key = import.meta.env.VITE_SUPABASE_ANON_KEY
+// Datos del proyecto de Supabase "Pasanaco".
+// La publishable key es pública: está pensada para usarse en el navegador.
+const url = 'https://ivnvixjlhtgqcxemujxb.supabase.co'
+const key = 'sb_publishable_BtfAhYwhb7UqK0TiwjFu8A_eJiS8bcH'
 
-export const configured = Boolean(url && key)
+export const configured = true
 
-export const sb = configured
-  ? createClient(url, key, { auth: { persistSession: false } })
-  : null
+export const sb = createClient(url, key, { auth: { persistSession: false } })
