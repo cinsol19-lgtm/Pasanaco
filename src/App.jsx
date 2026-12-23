@@ -275,9 +275,29 @@ export default function App() {
               </button>
             ))}
             {isAdmin && !fin && (
-              <button className="btn" disabled={busy || paidN < n} onClick={payout}>
-                {paidN < n ? `Faltan ${n - paidN} transferencias` : `Ya le pasé el pozo a ${receiver.name}`}
-              </button>
+              <>
+                <div className="cardx">
+                  <div className="lbl">Pozo para {receiver.name}</div>
+                  <b style={{ fontSize: 26 }}>{money(pozo)}</b>
+                  {receiver.alias ? (
+                    <>
+                      <div className="alias">
+                        <input readOnly value={receiver.alias} aria-label={`Alias de ${receiver.name}`} onFocus={e => e.target.select()} />
+                        <button type="button" className="btn small" onClick={async () => {
+                          if (await copy(receiver.alias)) toast(`Alias de ${receiver.name} copiado`)
+                          else toast('Mantené apretado el alias para copiarlo')
+                        }}>Copiar</button>
+                      </div>
+                      <a className="btn mp" href="https://www.mercadopago.com.ar/" target="_blank" rel="noopener noreferrer">Abrir Mercado Pago</a>
+                    </>
+                  ) : (
+                    <p className="hint">{receiver.name} todavía no cargó su alias. Pedile que lo cargue en Más → Vos.</p>
+                  )}
+                </div>
+                <button className="btn" disabled={busy || paidN < n} onClick={payout}>
+                  {paidN < n ? `Faltan ${n - paidN} transferencias` : `Ya le pasé el pozo a ${receiver.name}`}
+                </button>
+              </>
             )}
           </div>
         )}
@@ -378,7 +398,9 @@ function Mas({ st, code, me, isAdmin, busy, toast, call, onPin, onLogoutAdmin, o
   const [newPin, setNewPin] = useState('')
   const link = `${location.origin}/?c=${encodeURIComponent(code)}`
 
+  const [myAlias, setMyAlias] = useState(me.alias || '')
   useEffect(() => { setAlias(st.alias) }, [st.alias])
+  useEffect(() => { setMyAlias(me.alias || '') }, [me.alias])
 
   async function enterAdmin(e) {
     e.preventDefault()
@@ -404,6 +426,13 @@ function Mas({ st, code, me, isAdmin, busy, toast, call, onPin, onLogoutAdmin, o
       <div className="section">
         <h2>Vos</h2>
         <p className="hint">Estás como <b>{me.name}</b> en este celular.</p>
+        <label htmlFor="mMyAlias">Tu alias para cobrar</label>
+        <p className="hint">Lau te transfiere el pozo a este alias cuando te toque.</p>
+        <div className="addrow">
+          <input id="mMyAlias" value={myAlias} onChange={e => setMyAlias(e.target.value)} placeholder="tu.alias.mp" autoCapitalize="none" />
+          <button className="btn small" disabled={busy || myAlias.trim() === (me.alias || '')}
+            onClick={() => call('set_member_alias', { p_member: me.id, p_alias: myAlias }, 'Alias guardado')}>Guardar</button>
+        </div>
         <button className="btn alt" onClick={onChangeMe}>No soy {me.name}</button>
       </div>
 

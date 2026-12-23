@@ -222,7 +222,7 @@ declare v uuid;
 begin
   if exists (select 1 from public.pasanacos where code = 'PASANACO1') then return; end if;
   insert into public.pasanacos (name, cuota, alias, schedule, every_days, start_date, current_turn, code, admin_pin_hash)
-  values ('PASANACO 1', 100000, '', '5y20', 15, '2026-12-05', 2, 'PASANACO1',
+  values ('PASANACO 1', 100000, 'tasa.mesa.plato.mp', '5y20', 15, '2026-12-05', 2, 'PASANACO1',
           extensions.crypt('1234', extensions.gen_salt('bf')))
   returning id into v;
   insert into public.members (pasanaco_id, name, turn_order)
