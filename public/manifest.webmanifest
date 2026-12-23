@@ -1,0 +1,11 @@
+{
+  "name": "Pasanaco",
+  "short_name": "Pasanaco",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4eef1",
+  "theme_color": "#b0154f",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
